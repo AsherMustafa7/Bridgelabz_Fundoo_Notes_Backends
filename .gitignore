@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Sensitive credentials files (ignored from git)
+.mail_credentials.ps1
+.env*

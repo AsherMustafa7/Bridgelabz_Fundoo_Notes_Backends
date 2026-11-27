@@ -45,6 +45,9 @@ if (-not $activemqCheck.TcpTestSucceeded) {
 Write-Host "ActiveMQ is running on port 61616." -ForegroundColor Green
 
 Write-Host ">>> Starting Fundoo Notes Spring Boot App (Port 8082)..." -ForegroundColor Cyan
+if (Test-Path "$PSScriptRoot\.mail_credentials.ps1") {
+    . "$PSScriptRoot\.mail_credentials.ps1"
+}
 $appCheck = Test-NetConnection -ComputerName localhost -Port 8082 -WarningAction SilentlyContinue
 if (-not $appCheck.TcpTestSucceeded) {
     $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.5.0.3"

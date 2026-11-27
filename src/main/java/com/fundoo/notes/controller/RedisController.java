@@ -1,6 +1,6 @@
-
 package com.fundoo.notes.controller;
 
+import com.fundoo.notes.service.EmailService;
 import com.fundoo.notes.service.OtpService;
 import com.fundoo.notes.service.RedisService;
 
@@ -12,7 +12,7 @@ import java.util.Map;
 
 /*
  * Class Name  : RedisController
- * Description : Exposes Redis and OTP testing endpoints.
+ * Description : Exposes Redis and OTP endpoints with email notifications.
  * Author      : Asher Mustafa
  * @author Asher
  * Date        : 16/11/2026
@@ -24,13 +24,16 @@ public class RedisController {
 
     private final RedisService redisService;
     private final OtpService otpService;
+    private final EmailService emailService;
 
     public RedisController(
             RedisService redisService,
-            OtpService otpService) {
+            OtpService otpService,
+            EmailService emailService) {
 
         this.redisService = redisService;
         this.otpService = otpService;
+        this.emailService = emailService;
     }
 
     @PostMapping("/save")
@@ -75,8 +78,14 @@ public class RedisController {
 
         String otp = otpService.generateOtp(email);
 
+        // Send OTP to user's registered email
+        emailService.sendOtpEmail(email, otp);
+
         return ResponseEntity.ok(
-                Map.of("email", email, "otp", otp)
+                Map.of(
+                        "message", "OTP sent successfully to registered email",
+                        "email", email
+                )
         );
     }
 
